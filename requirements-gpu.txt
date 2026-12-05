@@ -1,0 +1,8 @@
+# Extra packages for NVIDIA GPU environments (Colab / Kaggle T4).
+# Colab/Kaggle already ship a CUDA build of torch; do NOT reinstall torch there.
+-r requirements.txt
+bitsandbytes>=0.43        # optional 4-bit / 8-bit loading of Llama 3.1 8B Instruct
+# faiss-gpu is optional; faiss-cpu is sufficient for corpora of this size.
+# Optional hosted-API clients (only used when explicitly configured):
+anthropic>=0.40
+openai>=1.30

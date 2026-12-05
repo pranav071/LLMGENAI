@@ -1,0 +1,661 @@
+{
+  "source": "public",
+  "timestamp": "20261204T010259Z",
+  "documents": 2078,
+  "added": 1601,
+  "log": [
+    {
+      "collector": "huggingface_discussions",
+      "repo": "openai/gpt-oss-120b",
+      "status": "ok",
+      "n": 12
+    },
+    {
+      "collector": "huggingface_discussions",
+      "repo": "openai/gpt-oss-20b",
+      "status": "ok",
+      "n": 18
+    },
+    {
+      "collector": "huggingface_discussions",
+      "repo": "google/gemma-3-27b-it",
+      "status": "ok",
+      "n": 27
+    },
+    {
+      "collector": "huggingface_discussions",
+      "repo": "google/gemma-4-31B-it",
+      "status": "ok",
+      "n": 15
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-4o\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-4o\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-4o\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-4o mini\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-4o mini\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-4o mini\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"o1\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"o1\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"o1\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"o3\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"o3\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"o3\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"o4-mini\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"o4-mini\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"o4-mini\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-4.1\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-4.1\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-4.1\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-5\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-5\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-5\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"gpt-oss-120b\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"gpt-oss-120b\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"gpt-oss-120b\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"gpt-oss-20b\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"gpt-oss-20b\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"gpt-oss-20b\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-6.2 Astra\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-6.2 Astra\" hallucination",
+      "status": "ok",
+      "n": 11
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-6.2 Astra\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-6.2 Sol\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-6.2 Sol\" hallucination",
+      "status": "ok",
+      "n": 14
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-6.2 Sol\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-6 Luna\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-6 Luna\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"GPT-6 Luna\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude 3.5 Sonnet\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude 3.5 Sonnet\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude 3.5 Sonnet\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude 3.7 Sonnet\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude 3.7 Sonnet\" hallucination",
+      "status": "ok",
+      "n": 18
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude 3.7 Sonnet\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Sonnet 4\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Sonnet 4\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Sonnet 4\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Opus 4\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Opus 4\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Opus 4\" latency",
+      "status": "ok",
+      "n": 19
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Sonnet 4.5\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Sonnet 4.5\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Sonnet 4.5\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Haiku 4.5\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Haiku 4.5\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Haiku 4.5\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Opus 4.5\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Opus 4.5\" hallucination",
+      "status": "ok",
+      "n": 18
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Opus 4.5\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Opus 5\" coding",
+      "status": "ok",
+      "n": 18
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Opus 5\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Opus 5\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Opus 5.5\" coding",
+      "status": "ok",
+      "n": 17
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Opus 5.5\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Opus 5.5\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Sonnet 5.5\" coding",
+      "status": "ok",
+      "n": 17
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Sonnet 5.5\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Sonnet 5.5\" latency",
+      "status": "ok",
+      "n": 19
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Haiku 5.5\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Haiku 5.5\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Claude Haiku 5.5\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 1.5 Pro\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 1.5 Pro\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 1.5 Pro\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 1.5 Flash\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 1.5 Flash\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 1.5 Flash\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 2.0 Flash\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 2.0 Flash\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 2.0 Flash\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 2.5 Pro\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 2.5 Pro\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 2.5 Pro\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 2.5 Flash\" coding",
+      "status": "unavailable: https://api.github.com/search/issues: access restricted (403); not bypassing"
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 2.5 Flash\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 2.5 Flash\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 3 Flash\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 3 Flash\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 3 Flash\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 3.1 Pro\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 3.1 Pro\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 3.1 Pro\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 3.8 Flash\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 3.8 Flash\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 3.8 Flash\" latency",
+      "status": "unavailable: https://api.github.com/search/issues: access restricted (403); not bypassing"
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 4 Carbon\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 4 Carbon\" hallucination",
+      "status": "ok",
+      "n": 10
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 4 Carbon\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 4 Neon\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 4 Neon\" hallucination",
+      "status": "ok",
+      "n": 12
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemini 4 Neon\" latency",
+      "status": "ok",
+      "n": 19
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemma 3 27B\" coding",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemma 3 27B\" hallucination",
+      "status": "ok",
+      "n": 16
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemma 3 27B\" latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemma 4 31B\" coding",
+      "status": "ok",
+      "n": 18
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemma 4 31B\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "github",
+      "query": "\"Gemma 4 31B\" latency",
+      "status": "ok",
+      "n": 20
+    }
+  ],
+  "raw_file": "/Users/shantanu/ModelLens-AI/data/raw/public/public_20261204T010259Z.jsonl"
+}

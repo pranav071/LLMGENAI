@@ -1,0 +1,22 @@
+# prompt_version: v1
+Convert the user's request for an AI model into structured requirements.
+
+Rules:
+- Extract ONLY what the user states or directly implies. Use null for anything not stated. Never invent budgets,
+  volumes, priorities or constraints.
+- A constraint is "mandatory" only if the user expresses it as a requirement (must, need, cannot, only, required,
+  budget "of $X"). Otherwise it is a preference.
+- task_type is one of: coding, debugging, research, document_analysis, math_reasoning, rag, tool_calling,
+  agent_development, customer_support, information_extraction, general.
+- privacy_requirement: "none", "confidential" (sensitive data that must not be retained/trained on),
+  "strict_offline" (data must not leave the user's machines), or null.
+- Priorities are "high", "medium", "low" or null.
+- List anything ambiguous in unknown_requirements.
+
+User request:
+"""{query}"""
+
+Return ONLY JSON with keys: task_type, secondary_tasks, task_description, monthly_budget_usd, budget_is_hard,
+estimated_input_tokens_monthly, estimated_output_tokens_monthly, requests_per_day, accuracy_priority,
+latency_priority, cost_priority, privacy_requirement, local_deployment_required, required_modalities,
+required_capabilities, min_context_tokens, mandatory_constraints, preferred_constraints, unknown_requirements.

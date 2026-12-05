@@ -1,0 +1,1017 @@
+{
+  "source": "expert",
+  "timestamp": "20261204T202039Z",
+  "documents": 3347,
+  "added": 449,
+  "log": [
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4o\" multimodal",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4o\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4o\" instruction following",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4o\" inference latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4o mini\" inference latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4o mini\" multimodal",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4o mini\" mathematical reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4o mini\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4o mini\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4o mini\" HumanEval",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"o1\" function calling",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"o4-mini\" instruction following",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"o3\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"o3\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"o4-mini\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"o4-mini\" mathematical reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"o4-mini\" scientific literature",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"o4-mini\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"o3\" function calling",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"o4-mini\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4.1\" multimodal",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4.1\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4.1\" instruction following",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4.1\" IFEval",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4.1\" long context",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4.1\" scientific literature",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-5\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-5\" GPQA",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-5\" multimodal",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-5\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-5\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-5\" instruction following",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"gpt-oss-120b\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"gpt-oss-20b\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"gpt-oss-120b\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"gpt-oss-120b\" TauBench",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"gpt-oss-120b\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-6.2 Astra\" agent",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-6.2 Astra\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-6.2 Sol\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-6.2 Sol\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-6.2 Sol\" instruction following",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-6.2 Astra\" instruction following",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-6.2 Astra\" scientific literature",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-6.2 Astra\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-6.2 Astra\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-6 Luna\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-6 Luna\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude 3.5 Sonnet\" inference latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude 3.5 Sonnet\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude 3.5 Sonnet\" GPQA",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude 3.5 Sonnet\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude 3.5 Sonnet\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude 3.5 Sonnet\" multimodal",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude 3.7 Sonnet\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude 3.7 Sonnet\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude 3.7 Sonnet\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 4\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 4\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 4\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 4\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 4\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 4\" scientific literature",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 4\" agent",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 4.5\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 4.5\" agent",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 4.5\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 4.5\" instruction following",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 4.5\" mathematical reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Haiku 4.5\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Haiku 4.5\" inference latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Haiku 4.5\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Haiku 4.5\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Haiku 4.5\" mathematical reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 4.5\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 4.5\" instruction following",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 4.5\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 4.5\" function calling",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 4.5\" agent",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 4.5\" scientific literature",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 5\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 5\" Frontier-Bench",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 5\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 5\" agent",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 5\" mathematical reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 5\" scientific literature",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 5.5\" inference latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 5.5\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 5.5\" Terminal-Bench",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 5.5\" agent",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 5.5\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 5.5\" CursorBench",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 5.5\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 5.5\" Terminal-Bench",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 5.5\" inference latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 5.5\" agent",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 5.5\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 5.5\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Haiku 5.5\" inference latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Haiku 5.5\" agent",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Haiku 5.5\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Haiku 5.5\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Haiku 5.5\" scientific literature",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Haiku 5.5\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 1.5 Pro\" long context",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.0 Flash\" scientific literature",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.0 Flash\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.0 Flash\" agent",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.0 Flash\" long context",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.0 Flash\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.0 Flash\" multimodal",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.5 Pro\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.5 Pro\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.5 Pro\" SWE-Bench Verified",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.5 Pro\" scientific literature",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.5 Pro\" multimodal",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.5 Flash\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.5 Flash\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.5 Flash\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 3 Flash\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 3 Flash\" scientific literature",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 3 Flash\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 3 Flash\" GPQA",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 3 Flash\" inference latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 3 Flash\" multimodal",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 3.8 Flash\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 3.8 Flash\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 3.8 Flash\" multimodal",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 3.8 Flash\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 4 Carbon\" cost",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 4 Carbon\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 4 Carbon\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 4 Neon\" scientific literature",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 4 Neon\" multimodal",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 4 Neon\" inference latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 4 Neon\" agent",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 4 Neon\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 4 Neon\" AutoBaxBench",
+      "status": "ok",
+      "n": 7
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemma 3 27B\" long context",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemma 3 27B\" inference latency",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemma 3 27B\" scientific literature",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemma 3 27B\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemma 3 27B\" multimodal",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemma 3 27B\" agent",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemma 4 31B\" reasoning",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemma 4 31B\" scientific literature",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemma 4 31B\" code generation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemma 4 31B\" hallucination",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4o\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"o1\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"o3\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"gpt-oss-120b\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"gpt-oss-20b\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-6.2 Sol\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-6 Luna\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude 3.7 Sonnet\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 4\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Opus 4\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Sonnet 4.5\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Claude Haiku 4.5\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 1.5 Pro\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 1.5 Flash\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.5 Pro\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 2.5 Flash\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 3.1 Pro\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 3.8 Flash\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemini 4 Carbon\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"Gemma 4 31B\" evaluation",
+      "status": "ok",
+      "n": 20
+    }
+  ],
+  "raw_file": "/Users/shantanu/ModelLens-AI/data/raw/expert/expert_20261204T202039Z.jsonl"
+}

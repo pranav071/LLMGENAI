@@ -1,0 +1,35 @@
+{
+  "data_mode": "demo",
+  "n_sources": 53,
+  "n_evidence": 43,
+  "n_claims": 22,
+  "n_pairs": 218,
+  "pair_method": "pool(bm25,dense,hybrid)@4",
+  "claims_reviewed": true,
+  "claim_statuses": {
+    "accepted": 22
+  },
+  "dropped": [
+    {
+      "source_id": "S139",
+      "chunk": 0,
+      "reason": "no_model_reference"
+    },
+    {
+      "source_id": "S140",
+      "chunk": 0,
+      "reason": "too_short"
+    },
+    {
+      "source_id": "S141",
+      "chunk": 0,
+      "reason": "expert_no_model_mention"
+    },
+    {
+      "source_id": "S144",
+      "chunk": 0,
+      "reason": "spam"
+    }
+  ],
+  "research_cutoff_date": null
+}

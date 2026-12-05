@@ -1,0 +1,8 @@
+pair_id,final_relevance,final_label,final_score,final_mixed,adjudicator,adjudication_note
+P3e66eddea5,2,support,9,False,SYNTHETIC,synthetic fixture adjudication
+P4b5ada68f8,2,contradiction,3,False,SYNTHETIC,synthetic fixture adjudication
+P8358a53406,2,contradiction,2,False,SYNTHETIC,synthetic fixture adjudication
+P9775ed3f03,2,support,7,False,SYNTHETIC,synthetic fixture adjudication
+Pd10bacaaf3,1,support,7,False,SYNTHETIC,synthetic fixture adjudication
+Pd82d5de8f6,2,contradiction,3,False,SYNTHETIC,synthetic fixture adjudication
+Pe927cf1439,1,support,6,False,SYNTHETIC,synthetic fixture adjudication

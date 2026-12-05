@@ -1,0 +1,78 @@
+{
+  "evidence_policy": "drop_from_dev",
+  "dev_pairs_dropped_for_evidence_overlap": 79,
+  "seed": 13,
+  "group_key": "claim_id (+near-duplicate claims, +shared evidence)",
+  "n_groups": 22,
+  "groups": {
+    "C001": "dev",
+    "C002": "dev",
+    "C003": "test",
+    "C004": "dev",
+    "C005": "dev",
+    "C006": "dev",
+    "C007": "test",
+    "C008": "test",
+    "C009": "dev",
+    "C010": "test",
+    "C011": "test",
+    "C012": "test",
+    "C013": "test",
+    "C014": "test",
+    "C015": "dev",
+    "C016": "dev",
+    "C017": "test",
+    "C018": "test",
+    "C019": "test",
+    "C020": "dev",
+    "C021": "test",
+    "C022": "test"
+  },
+  "claim_to_group": {
+    "C001": "C001",
+    "C002": "C002",
+    "C003": "C003",
+    "C004": "C004",
+    "C005": "C005",
+    "C006": "C006",
+    "C007": "C007",
+    "C008": "C008",
+    "C009": "C009",
+    "C010": "C010",
+    "C011": "C011",
+    "C012": "C012",
+    "C013": "C013",
+    "C014": "C014",
+    "C015": "C015",
+    "C016": "C016",
+    "C017": "C017",
+    "C018": "C018",
+    "C019": "C019",
+    "C020": "C020",
+    "C021": "C021",
+    "C022": "C022"
+  },
+  "pair_counts": {
+    "None": 79,
+    "test": 127,
+    "dev": 12
+  },
+  "label_counts": {
+    "None": {
+      "support": 8,
+      "contradiction": 7,
+      "insufficient": 64
+    },
+    "dev": {
+      "insufficient": 8,
+      "support": 4
+    },
+    "test": {
+      "insufficient": 107,
+      "contradiction": 7,
+      "support": 13
+    }
+  },
+  "model_heldout": [],
+  "leakage_problems": []
+}

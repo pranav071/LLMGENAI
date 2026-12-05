@@ -1,0 +1,37 @@
+# Ranking weights are INITIAL DESIGN CHOICES, not validated optima. They are never tuned on test data.
+default_weights:
+  task_capability: 0.35
+  expert_evidence: 0.20
+  public_evidence: 0.10
+  affordability: 0.15
+  latency: 0.10
+  privacy: 0.10
+
+# Multipliers applied to default weights according to the user's stated priority.
+priority_multipliers:
+  high: 2.0
+  medium: 1.0
+  low: 0.5
+priority_to_factor:
+  accuracy_priority: [task_capability, expert_evidence]
+  latency_priority: [latency]
+  cost_priority: [affordability]
+
+# How missing evidence is scored. "neutral_prior" assigns the prior below AND flags the factor as
+# missing (shown separately in the breakdown); it never counts as support or contradiction.
+missing_evidence:
+  policy: neutral_prior
+  prior: 0.5
+  confidence_penalty: 0.15        # subtracted from recommendation confidence per missing evidence factor
+
+# Workload scenarios used when the user does not specify token volumes (reported as assumptions).
+workload_scenarios:
+  light:  {input_tokens_monthly: 1000000,  output_tokens_monthly: 250000}
+  medium: {input_tokens_monthly: 10000000, output_tokens_monthly: 2500000}
+  heavy:  {input_tokens_monthly: 100000000, output_tokens_monthly: 25000000}
+default_workload: medium
+# Rough tokens per request when a request volume ("thousands of requests per day") is stated.
+tokens_per_request: {input: 800, output: 250}
+
+latency_tier_scores: {fast: 1.0, medium: 0.6, slow: 0.25}
+top_k: 3

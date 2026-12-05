@@ -1,0 +1,45 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+.env
+
+# Large / regenerable artifacts
+artifacts/indexes/*
+artifacts/checkpoints/*
+artifacts/predictions/*
+artifacts/cache/*
+!artifacts/**/.gitkeep
+
+# Raw collected text can have licensing restrictions: keep out of git by default,
+# share via the team drive and the manifests in data/manifests/.
+data/raw/providers/*
+data/raw/expert/*
+data/raw/public/*
+!data/raw/**/.gitkeep
+
+# Experiment runs are timestamped; commit selected ones deliberately with `git add -f`.
+results/*/*
+!results/*/.gitkeep
+
+# Processed real data may contain third-party text (abstracts, posts): share via the team drive.
+data/processed/*
+!data/processed/.gitkeep
+!data/processed/catalog.jsonl
+*.lock
+
+# research data bundles / GPU outputs (contain collected third-party text)
+*.zip
+
+# Official provider pages (full third-party page text + raw HTML cache): refetch with
+# `collect --source catalog --refresh` or share privately. The catalog keeps only short verbatim excerpts.
+data/raw/catalog/official_pages/
+# Annotation sheets and human labels contain collected evidence text: share via the research bundle.
+data/annotated/*
+!data/annotated/.gitkeep
+data/raw/manual/*/*
+!data/raw/manual/**/.gitkeep

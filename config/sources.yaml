@@ -1,0 +1,130 @@
+# Evidence sources. Every automated collector checks robots.txt and rate-limits itself.
+# Nothing behind authentication walls, paywalls or CAPTCHAs is collected.
+http:
+  user_agent: "ModelLensResearchBot/0.1 (academic NLP project; respects robots.txt)"
+  min_delay_s: 2.0
+  timeout_s: 30
+  max_retries: 3
+
+providers:
+  # Official provider pages. Add specific release-announcement / model-card URLs here or
+  # ingest them manually (data/raw/manual/) when automated access is not permitted.
+  allowed_domains:
+    - openai.com
+    - platform.openai.com
+    - cdn.openai.com
+    - anthropic.com
+    - www.anthropic.com
+    - docs.anthropic.com
+    - docs.claude.com
+    - platform.claude.com
+    - privacy.claude.com
+    - developers.openai.com
+    - developers.googleblog.com
+    - aistudio.google.com
+    - gemma.ai
+    - deepmind.google
+    - ai.google.dev
+    - blog.google
+    - storage.googleapis.com
+  urls: []          # extra official URLs; every catalog `announcement_urls` entry is collected automatically
+  manual_dir: data/raw/manual/providers
+
+expert:
+  max_queries_per_model: 6
+  circuit_breaker_failures: 3            # stop calling a service after N consecutive failures (e.g. 429s)
+  arxiv:
+    # DOCUMENTED EXCEPTION to the robots.txt rule: export.arxiv.org/robots.txt disallows crawlers, but the
+    # arXiv API Terms of Use (https://info.arxiv.org/help/api/tou.html) explicitly permit programmatic API
+    # access to metadata ("make no more than one request every three seconds, and limit requests to a
+    # single connection at a time"; metadata may be stored and shared). We use ONLY the API, never the
+    # website, with one connection and a >= 3 s delay. Remove this source if the terms change.
+    enabled: true
+    endpoint: https://export.arxiv.org/api/query
+    max_results_per_query: 20
+    min_delay_s: 3.0
+  semantic_scholar:
+    enabled: true
+    endpoint: https://api.semanticscholar.org/graph/v1/paper/search
+    max_results_per_query: 20
+    min_delay_s: 3.0
+  crossref:
+    enabled: false
+    endpoint: https://api.crossref.org/works
+    max_results_per_query: 20
+  benchmark_reports:
+    # Independent benchmark pages (e.g. SWE-bench leaderboard, Artificial Analysis).
+    # Verify each site's terms before automating; otherwise use manual import.
+    urls: []
+    manual_dir: data/raw/manual/expert
+  # Organisations treated as NON-independent when they evaluate their own models.
+  provider_organisations: [OpenAI, Anthropic, Google, Google DeepMind, DeepMind]
+
+public:
+  reddit:
+    enabled: false                       # requires REDDIT_CLIENT_ID / SECRET (official OAuth API)
+    subreddits: [LocalLLaMA, OpenAI, ClaudeAI, Bard, GoogleGeminiAI, MachineLearning]
+    max_posts_per_query: 25
+  github:
+    enabled: true                        # GitHub REST search API; GITHUB_TOKEN raises rate limits
+    endpoint: https://api.github.com/search/issues
+    max_results_per_query: 20
+    terms_per_model: 3                   # unauthenticated search: 10 requests/min (6 s delay is enforced)
+  huggingface:
+    # Public Hub API (huggingface.co/robots.txt allows all). Only open-weight models have repos.
+    enabled: true
+    min_delay_s: 1.5
+    max_discussions_per_repo: 40
+    repos:
+      gpt-oss-120b: openai/gpt-oss-120b
+      gpt-oss-20b: openai/gpt-oss-20b
+      gemma-3-27b: google/gemma-3-27b-it
+      gemma-4-31b: google/gemma-4-31B-it
+  manual_dir: data/raw/manual/public     # approved CSV/JSONL exports go here
+
+independence:
+  # source_type -> default independence status, overridable per document
+  provider_official: provider
+  expert_paper: independent
+  benchmark_report: independent
+  public_forum: independent
+
+catalog:
+  # Official pages parsed by `collect --source catalog` (fetched once into data/raw/catalog/official_pages/;
+  # pass --refresh to refetch). Google docs are fetched as Markdown (.md.txt) because the HTML is JS-rendered.
+  official_pages:
+    anthropic_data_retention: https://platform.claude.com/docs/en/manage-claude/api-and-data-retention
+    anthropic_deprecations: https://platform.claude.com/docs/en/about-claude/model-deprecations
+    anthropic_models_overview: https://platform.claude.com/docs/en/models/overview
+    anthropic_pricing: https://platform.claude.com/docs/en/about-claude/pricing
+    anthropic_privacy_training: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
+    deepmind_gemma_3: https://deepmind.google/models/gemma/gemma-3/
+    deepmind_gemma_4: https://deepmind.google/models/gemma/gemma-4/
+    google_deprecations_md: https://aistudio.google.com/docs/deprecations.md
+    google_gemma_core: https://gemma.ai/models/gemma-4/
+    google_model_gemini-2.0-flash: https://aistudio.google.com/docs/models/gemini-2.0-flash.md
+    google_model_gemini-2.5-flash: https://aistudio.google.com/docs/models/gemini-2.5-flash.md
+    google_model_gemini-2.5-pro: https://aistudio.google.com/docs/models/gemini-2.5-pro.md
+    google_model_gemini-3-flash-preview: https://aistudio.google.com/docs/models/gemini-3-flash-preview.md
+    google_model_gemini-3.1-pro-preview: https://aistudio.google.com/docs/models/gemini-3.1-pro-preview.md
+    google_model_gemini-3.8-flash: https://aistudio.google.com/docs/models/gemini-3.8-flash.md
+    google_model_gemini-4-carbon: https://aistudio.google.com/docs/models/gemini-4-carbon.md
+    google_model_gemini-4-neon: https://aistudio.google.com/docs/models/gemini-4-neon.md
+    google_models_md: https://aistudio.google.com/docs/models.md
+    google_pricing_md: https://aistudio.google.com/docs/pricing.md
+    openai_deprecations: https://developers.openai.com/api/docs/deprecations
+    openai_model_gpt-4.1: https://developers.openai.com/api/docs/models/gpt-4.1
+    openai_model_gpt-4o-mini: https://developers.openai.com/api/docs/models/gpt-4o-mini
+    openai_model_gpt-4o: https://developers.openai.com/api/docs/models/gpt-4o
+    openai_model_gpt-5: https://developers.openai.com/api/docs/models/gpt-5
+    openai_model_gpt-6-luna: https://developers.openai.com/api/docs/models/gpt-6-luna
+    openai_model_gpt-6.2-astra: https://developers.openai.com/api/docs/models/gpt-6.2-astra
+    openai_model_gpt-6.2-sol: https://developers.openai.com/api/docs/models/gpt-6.2-sol
+    openai_model_gpt-oss-120b: https://developers.openai.com/api/docs/models/gpt-oss-120b
+    openai_model_gpt-oss-20b: https://developers.openai.com/api/docs/models/gpt-oss-20b
+    openai_model_o1: https://developers.openai.com/api/docs/models/o1
+    openai_model_o3: https://developers.openai.com/api/docs/models/o3
+    openai_model_o4-mini: https://developers.openai.com/api/docs/models/o4-mini
+    openai_models: https://developers.openai.com/api/docs/models
+    openai_pricing: https://developers.openai.com/api/docs/pricing
+    openai_your_data: https://developers.openai.com/api/docs/guides/your-data

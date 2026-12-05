@@ -1,0 +1,285 @@
+{
+  "source": "providers",
+  "timestamp": "20261204T005327Z",
+  "documents": 34,
+  "added": 34,
+  "log": [
+    {
+      "url": "https://openai.com/index/hello-gpt-4o/",
+      "status": "ok",
+      "chars": 12198,
+      "models": [
+        "gpt-4o"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/",
+      "status": "ok",
+      "chars": 7609,
+      "models": [
+        "gpt-4o-mini"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/introducing-openai-o1-preview/",
+      "status": "ok",
+      "chars": 5821,
+      "models": [
+        "o1"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/o1-and-new-tools-for-developers/",
+      "status": "ok",
+      "chars": 14960,
+      "models": [
+        "o1"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/introducing-o3-and-o4-mini/",
+      "status": "ok",
+      "chars": 21121,
+      "models": [
+        "o3",
+        "o4-mini"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/gpt-4-1/",
+      "status": "ok",
+      "chars": 29836,
+      "models": [
+        "gpt-4.1"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/introducing-gpt-5/",
+      "status": "ok",
+      "chars": 24263,
+      "models": [
+        "gpt-5"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/introducing-gpt-5-for-developers/",
+      "status": "ok",
+      "chars": 24019,
+      "models": [
+        "gpt-5"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/introducing-gpt-oss/",
+      "status": "ok",
+      "chars": 17816,
+      "models": [
+        "gpt-oss-120b",
+        "gpt-oss-20b"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "status": "ok",
+      "chars": 17296,
+      "models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
+      "url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+      "status": "ok",
+      "chars": 12832,
+      "models": [
+        "gpt-6-luna"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
+      "status": "ok",
+      "chars": 5884,
+      "models": [
+        "claude-3-5-sonnet"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/news/claude-3-7-sonnet",
+      "status": "ok",
+      "chars": 10534,
+      "models": [
+        "claude-3-7-sonnet"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/news/claude-4",
+      "status": "ok",
+      "chars": 10187,
+      "models": [
+        "claude-sonnet-4",
+        "claude-opus-4"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/news/claude-sonnet-4-5",
+      "status": "ok",
+      "chars": 17759,
+      "models": [
+        "claude-sonnet-4-5"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/news/claude-haiku-4-5",
+      "status": "ok",
+      "chars": 9525,
+      "models": [
+        "claude-haiku-4-5"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/news/claude-opus-4-5",
+      "status": "ok",
+      "chars": 20472,
+      "models": [
+        "claude-opus-4-5"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/news/claude-opus-5",
+      "status": "ok",
+      "chars": 23705,
+      "models": [
+        "claude-opus-5"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/claude-opus-5-5",
+      "status": "ok",
+      "chars": 43581,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/claude-sonnet-5-5",
+      "status": "ok",
+      "chars": 20255,
+      "models": [
+        "claude-sonnet-5-5"
+      ]
+    },
+    {
+      "url": "https://www.anthropic.com/claude-haiku-5-5",
+      "status": "ok",
+      "chars": 11850,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/",
+      "status": "ok",
+      "chars": 10742,
+      "models": [
+        "gemini-1.5-pro"
+      ]
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/",
+      "status": "ok",
+      "chars": 15968,
+      "models": [
+        "gemini-2.0-flash"
+      ]
+    },
+    {
+      "url": "https://developers.googleblog.com/start-building-with-the-gemini-2-0-flash-family/",
+      "status": "ok",
+      "chars": 3991,
+      "models": [
+        "gemini-2.0-flash"
+      ]
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/",
+      "status": "ok",
+      "chars": 4629,
+      "models": [
+        "gemini-2.5-pro"
+      ]
+    },
+    {
+      "url": "https://developers.googleblog.com/gemini-2-5-pro-io-improved-coding-performance/",
+      "status": "ok",
+      "chars": 5030,
+      "models": [
+        "gemini-2.5-pro"
+      ]
+    },
+    {
+      "url": "https://developers.googleblog.com/start-building-with-gemini-25-flash/",
+      "status": "ok",
+      "chars": 5288,
+      "models": [
+        "gemini-2.5-flash"
+      ]
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-3-flash/",
+      "status": "ok",
+      "chars": 6781,
+      "models": [
+        "gemini-3-flash"
+      ]
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/",
+      "status": "ok",
+      "chars": 4947,
+      "models": [
+        "gemini-3.1-pro"
+      ]
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-flash-developers/",
+      "status": "ok",
+      "chars": 3776,
+      "models": [
+        "gemini-3.8-flash"
+      ]
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/",
+      "status": "ok",
+      "chars": 7475,
+      "models": [
+        "gemini-4-carbon"
+      ]
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/",
+      "status": "ok",
+      "chars": 13436,
+      "models": [
+        "gemini-4-neon"
+      ]
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/",
+      "status": "ok",
+      "chars": 8630,
+      "models": [
+        "gemma-3-27b"
+      ]
+    },
+    {
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/",
+      "status": "ok",
+      "chars": 8843,
+      "models": [
+        "gemma-4-31b"
+      ]
+    }
+  ],
+  "raw_file": "/Users/shantanu/ModelLens-AI/data/raw/providers/providers_20261204T005327Z.jsonl"
+}

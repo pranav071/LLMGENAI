@@ -1,0 +1,116 @@
+{
+  "data_mode": "demo",
+  "synthetic": true,
+  "n_models": 8,
+  "n_candidates": 7,
+  "n_claims": 22,
+  "n_evidence": 43,
+  "n_pairs": 218,
+  "n_annotations": 436,
+  "n_annotated_pairs": 218,
+  "n_gold_pairs": 218,
+  "providers": [
+    "Demo Provider A",
+    "Demo Provider B",
+    "Demo Provider C"
+  ],
+  "claims_per_provider": {
+    "Demo Provider A": 7,
+    "Demo Provider B": 7,
+    "Demo Provider C": 8
+  },
+  "claims_per_category": {
+    "coding": 4,
+    "tool_calling": 3,
+    "latency": 3,
+    "cost_efficiency": 1,
+    "instruction_following": 1,
+    "math_reasoning": 1,
+    "long_context": 1,
+    "research": 2,
+    "reliability": 2,
+    "multimodal": 1,
+    "agentic": 2,
+    "general_reasoning": 1
+  },
+  "claims_per_model": {
+    "demo-a-pro": 4,
+    "demo-a-mini": 3,
+    "demo-b-ultra": 4,
+    "demo-b-flash": 3,
+    "demo-c-large": 3,
+    "demo-c-open-27b": 3,
+    "demo-c-open-8b": 2
+  },
+  "evidence_per_source_type": {
+    "expert": 19,
+    "public": 24
+  },
+  "pairs_per_source_type": {
+    "expert": 108,
+    "public": 110
+  },
+  "evidence_collection_dates": {
+    "min": "2026-11-02",
+    "max": "2026-11-02"
+  },
+  "prediction_methods": [
+    "embedding",
+    "nli"
+  ],
+  "evidence_length_words": {
+    "n": 43,
+    "min": 10,
+    "median": 21,
+    "mean": 21.0,
+    "max": 45
+  },
+  "claim_length_words": {
+    "n": 22,
+    "min": 6,
+    "median": 12,
+    "mean": 11.5,
+    "max": 19
+  },
+  "duplicate_rate": 0.0465,
+  "claims_with_any_evidence": 22,
+  "claims_with_expert_evidence": 22,
+  "claims_with_public_evidence": 22,
+  "evidence_coverage_by_model": {
+    "demo-a-pro": 14,
+    "demo-a-pro-legacy": 2,
+    "demo-a-mini": 9,
+    "demo-b-ultra": 10,
+    "demo-b-flash": 5,
+    "demo-c-large": 5,
+    "demo-c-open-27b": 4,
+    "demo-c-open-8b": 3
+  },
+  "independence": {
+    "independent": 42,
+    "provider_funded": 1
+  },
+  "gold_label_distribution": {
+    "support": 25,
+    "contradiction": 14,
+    "insufficient": 179
+  },
+  "gold_split_distribution": {
+    "null": 79,
+    "test": 127,
+    "dev": 12
+  },
+  "provenance": {
+    "synthetic_fixture": 43
+  },
+  "preprocessing_report": {
+    "sources_expert": 20,
+    "sources_public": 27,
+    "dropped_no_model_reference": 1,
+    "dropped_too_short": 1,
+    "dropped_expert_no_model_mention": 1,
+    "dropped_spam": 1,
+    "near_or_exact_duplicates_linked": 2,
+    "evidence_passages": 43
+  }
+}

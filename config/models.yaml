@@ -1,0 +1,23 @@
+# Inference checkpoints used by the pipeline (NOT the catalog of recommended models;
+# the catalog lives in data/<mode>/catalog.jsonl, seeded from data/raw/catalog/).
+embedding:
+  default: sentence-transformers/all-MiniLM-L6-v2
+  alternatives:
+    - BAAI/bge-small-en-v1.5
+    - BAAI/bge-base-en-v1.5
+nli:
+  default: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
+  alternatives:
+    - cross-encoder/nli-deberta-v3-xsmall
+    - cross-encoder/nli-deberta-v3-base
+    - MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli
+instruction:
+  default: meta-llama/Llama-3.1-8B-Instruct     # gated: requires HF_TOKEN + license acceptance
+  alternatives:
+    - Qwen/Qwen2.5-7B-Instruct
+    - microsoft/Phi-3.5-mini-instruct
+# USD per 1M tokens for *our own* API usage of judge/synthesis models, used only by the budget guard.
+# Models missing here fall back to the official list price stored in the research catalog
+# (data/processed/catalog.jsonl, keyed by api_model_id). Entries here take precedence.
+api_pricing_per_million_tokens: {}
+#  example-model-name: {input: 0.0, output: 0.0}

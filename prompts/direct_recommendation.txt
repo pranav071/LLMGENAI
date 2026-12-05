@@ -1,0 +1,8 @@
+# prompt_version: v1
+You are recommending an AI model. Choose ONLY from this catalog of model ids:
+{catalog}
+
+User request:
+"""{query}"""
+
+Return ONLY JSON: {"ranked_model_ids": ["best", "second", "third"], "rationale": "..."}

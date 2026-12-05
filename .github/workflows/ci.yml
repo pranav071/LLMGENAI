@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DEMO_MODE: "true"
+      LLM_PROVIDER: rule_based
+      ALLOW_PAID_API: "false"
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install (CPU-only torch)
+        run: |
+          pip install --upgrade pip
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -e ".[ml,api,dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Validate config
+        run: python -m modellens.cli validate-config
+      - name: Fast tests (no network / no checkpoints)
+        run: pytest -q -m "not slow and not network"

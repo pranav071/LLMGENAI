@@ -1,0 +1,148 @@
+# Model catalog SEED — 35 real releases (OpenAI 12, Anthropic 11, Google 12), 2024-2026.
+#
+# Only identity fields are written by hand here. Specifications are filled by
+#   python -m modellens.cli --mode research collect --source catalog
+# which parses the official pages listed in config/sources.yaml (catalog.official_pages) and stores,
+# for every value, the official URL plus a VERBATIM excerpt. `verify-catalog` re-checks each excerpt.
+#
+# `manual` entries are for values that the parsers cannot reach. Each one MUST carry a page key and a
+# verbatim quote from that page; the builder refuses entries whose quote is not found.
+# Unknown stays null. Never add a value without a quote.
+#
+# Fields: spec_page   = key of the official spec page (or null)
+#         status_page = key of the page that states lifecycle status
+#         announcement_urls = official release posts (provider-claim sources; verified when fetched)
+models:
+  # ------------------------------------------------------------------ OpenAI
+  - {model_id: gpt-4o, model_name: "GPT-4o", provider: OpenAI, model_family: "GPT-4o", api_model_id: gpt-4o,
+     spec_page: openai_model_gpt-4o, open_weight: false,
+     announcement_urls: [https://openai.com/index/hello-gpt-4o/]}
+  - {model_id: gpt-4o-mini, model_name: "GPT-4o mini", provider: OpenAI, model_family: "GPT-4o", api_model_id: gpt-4o-mini,
+     spec_page: openai_model_gpt-4o-mini, open_weight: false,
+     announcement_urls: [https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/]}
+  - {model_id: o1, model_name: "o1", provider: OpenAI, model_family: "o-series", api_model_id: o1, aliases: ["OpenAI o1"],
+     spec_page: openai_model_o1, open_weight: false,
+     announcement_urls: [https://openai.com/index/introducing-openai-o1-preview/, https://openai.com/index/o1-and-new-tools-for-developers/]}
+  - {model_id: o3, model_name: "o3", provider: OpenAI, model_family: "o-series", api_model_id: o3, aliases: ["OpenAI o3"],
+     spec_page: openai_model_o3, open_weight: false,
+     announcement_urls: [https://openai.com/index/introducing-o3-and-o4-mini/]}
+  - {model_id: o4-mini, model_name: "o4-mini", provider: OpenAI, model_family: "o-series", api_model_id: o4-mini, aliases: ["OpenAI o4-mini"],
+     spec_page: openai_model_o4-mini, open_weight: false,
+     announcement_urls: [https://openai.com/index/introducing-o3-and-o4-mini/]}
+  - {model_id: gpt-4.1, model_name: "GPT-4.1", provider: OpenAI, model_family: "GPT-4.1", api_model_id: gpt-4.1,
+     spec_page: openai_model_gpt-4.1, open_weight: false,
+     announcement_urls: [https://openai.com/index/gpt-4-1/]}
+  - {model_id: gpt-5, model_name: "GPT-5", provider: OpenAI, model_family: "GPT-5", api_model_id: gpt-5,
+     spec_page: openai_model_gpt-5, open_weight: false,
+     announcement_urls: [https://openai.com/index/introducing-gpt-5/, https://openai.com/index/introducing-gpt-5-for-developers/]}
+  - {model_id: gpt-oss-120b, model_name: "gpt-oss-120b", provider: OpenAI, model_family: "gpt-oss", api_model_id: gpt-oss-120b,
+     spec_page: openai_model_gpt-oss-120b, open_weight: true, local_deployment: true,
+     announcement_urls: [https://openai.com/index/introducing-gpt-oss/],
+     manual: [{page: openai_model_gpt-oss-120b, quote: "Permissive Apache 2.0 license", fields: {open_weight: true}},
+              {page: openai_model_gpt-oss-120b, quote: "Download gpt-oss-120b on HuggingFace", fields: {availability: available}}]}
+  - {model_id: gpt-oss-20b, model_name: "gpt-oss-20b", provider: OpenAI, model_family: "gpt-oss", api_model_id: gpt-oss-20b,
+     spec_page: openai_model_gpt-oss-20b, open_weight: true, local_deployment: true,
+     announcement_urls: [https://openai.com/index/introducing-gpt-oss/],
+     manual: [{page: openai_model_gpt-oss-20b, quote: "our medium-sized open-weight model for low latency, local, or specialized use-cases", fields: {open_weight: true, local_deployment: true, latency_tier: fast}},
+              {page: openai_model_gpt-oss-20b, quote: "Download gpt-oss-20b on HuggingFace", fields: {availability: available}}]}
+  - {model_id: gpt-6.2-astra, model_name: "GPT-6.2 Astra", provider: OpenAI, model_family: "GPT-6", api_model_id: gpt-6.2-astra,
+     spec_page: openai_model_gpt-6.2-astra, open_weight: false,
+     announcement_urls: [https://openai.com/index/introducing-gpt-6-2-astra-sol/],
+     manual: [{page: openai_models, quote: "use GPT-6.2 Astra , our flagship model for complex reasoning and coding", fields: {capability_tiers: {coding: high, general_reasoning: high}}}]}
+  - {model_id: gpt-6.2-sol, model_name: "GPT-6.2 Sol", provider: OpenAI, model_family: "GPT-6", api_model_id: gpt-6.2-sol,
+     spec_page: openai_model_gpt-6.2-sol, open_weight: false,
+     announcement_urls: [https://openai.com/index/introducing-gpt-6-2-astra-sol/],
+     manual: [{page: openai_models, quote: "Choose GPT-6.2 Sol to balance intelligence and cost", fields: {capability_tiers: {general_reasoning: medium}}}]}
+  - {model_id: gpt-6-luna, model_name: "GPT-6 Luna", provider: OpenAI, model_family: "GPT-6", api_model_id: gpt-6-luna,
+     spec_page: openai_model_gpt-6-luna, open_weight: false,
+     announcement_urls: [https://openai.com/index/introducing-gpt-6-sol-and-luna/],
+     manual: [{page: openai_models, quote: "GPT-6 Luna for cost-sensitive, high-volume workloads", fields: {capability_tiers: {customer_support: medium}}}]}
+
+  # ------------------------------------------------------------------ Anthropic
+  - {model_id: claude-3-5-sonnet, model_name: "Claude 3.5 Sonnet", provider: Anthropic, model_family: "Claude 3.5",
+     api_model_id: claude-3-5-sonnet-20241022, aliases: ["Claude Sonnet 3.5", "Claude-3.5-Sonnet", "Claude 3.5 Sonnet (new)"],
+     spec_page: null, open_weight: false, recommendation_candidate: false,
+     announcement_urls: [https://www.anthropic.com/news/claude-3-5-sonnet],
+     manual: [{page: anthropic_deprecations, quote: "October 28, 2025 claude-3-5-sonnet-20241022 claude-sonnet-5-5", fields: {availability: retired, retirement_date: "October 28, 2025"}}]}
+  - {model_id: claude-3-7-sonnet, model_name: "Claude 3.7 Sonnet", provider: Anthropic, model_family: "Claude 3.7",
+     api_model_id: claude-3-7-sonnet-20250219, aliases: ["Claude Sonnet 3.7", "Claude-3.7-Sonnet"], spec_page: null, open_weight: false,
+     announcement_urls: [https://www.anthropic.com/news/claude-3-7-sonnet]}
+  - {model_id: claude-sonnet-4, model_name: "Claude Sonnet 4", provider: Anthropic, model_family: "Claude 4",
+     api_model_id: claude-sonnet-4-20250514, aliases: ["Claude 4 Sonnet"], spec_page: anthropic_models_overview, open_weight: false,
+     announcement_urls: [https://www.anthropic.com/news/claude-4]}
+  - {model_id: claude-opus-4, model_name: "Claude Opus 4", provider: Anthropic, model_family: "Claude 4",
+     api_model_id: claude-opus-4-20250514, aliases: ["Claude 4 Opus"], spec_page: anthropic_models_overview, open_weight: false,
+     announcement_urls: [https://www.anthropic.com/news/claude-4]}
+  - {model_id: claude-sonnet-4-5, model_name: "Claude Sonnet 4.5", provider: Anthropic, model_family: "Claude 4.5",
+     api_model_id: claude-sonnet-4-5-20250929, aliases: ["Claude 4.5 Sonnet"], spec_page: anthropic_models_overview, open_weight: false,
+     announcement_urls: [https://www.anthropic.com/news/claude-sonnet-4-5]}
+  - {model_id: claude-haiku-4-5, model_name: "Claude Haiku 4.5", provider: Anthropic, model_family: "Claude 4.5",
+     api_model_id: claude-haiku-4-5-20251001, aliases: ["Claude 4.5 Haiku"], spec_page: anthropic_models_overview, open_weight: false,
+     announcement_urls: [https://www.anthropic.com/news/claude-haiku-4-5]}
+  - {model_id: claude-opus-4-5, model_name: "Claude Opus 4.5", provider: Anthropic, model_family: "Claude 4.5",
+     api_model_id: claude-opus-4-5-20251101, aliases: ["Claude 4.5 Opus"], spec_page: anthropic_models_overview, open_weight: false,
+     announcement_urls: [https://www.anthropic.com/news/claude-opus-4-5]}
+  - {model_id: claude-opus-5, model_name: "Claude Opus 5", provider: Anthropic, model_family: "Claude 5",
+     api_model_id: claude-opus-5, spec_page: anthropic_models_overview, open_weight: false,
+     announcement_urls: [https://www.anthropic.com/news/claude-opus-5]}
+  - {model_id: claude-opus-5-5, model_name: "Claude Opus 5.5", provider: Anthropic, model_family: "Claude 5.5",
+     api_model_id: claude-opus-5-5, spec_page: anthropic_models_overview, open_weight: false,
+     announcement_urls: [https://www.anthropic.com/claude-opus-5-5],
+     manual: [{page: anthropic_models_overview, quote: "Claude Opus 5.5 For long-running agentic coding and knowledge work", fields: {capability_tiers: {coding: high, agentic: high}}}]}
+  - {model_id: claude-sonnet-5-5, model_name: "Claude Sonnet 5.5", provider: Anthropic, model_family: "Claude 5.5",
+     api_model_id: claude-sonnet-5-5, spec_page: anthropic_models_overview, open_weight: false,
+     announcement_urls: [https://www.anthropic.com/claude-sonnet-5-5],
+     manual: [{page: anthropic_models_overview, quote: "Claude Sonnet 5.5 The best combination of speed and intelligence", fields: {capability_tiers: {general_reasoning: medium}}}]}
+  - {model_id: claude-haiku-5-5, model_name: "Claude Haiku 5.5", provider: Anthropic, model_family: "Claude 5.5",
+     api_model_id: claude-haiku-5-5, spec_page: anthropic_models_overview, open_weight: false,
+     announcement_urls: [https://www.anthropic.com/claude-haiku-5-5],
+     manual: [{page: anthropic_models_overview, quote: "Claude Haiku 5.5 For high-volume, latency-sensitive tasks such as classification, extraction, and routing", fields: {capability_tiers: {customer_support: medium}}}]}
+
+  # ------------------------------------------------------------------ Google
+  - {model_id: gemini-1.5-pro, model_name: "Gemini 1.5 Pro", provider: Google, model_family: "Gemini 1.5", api_model_id: gemini-1.5-pro,
+     spec_page: null, open_weight: false, recommendation_candidate: false,
+     announcement_urls: [https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/]}
+  - {model_id: gemini-1.5-flash, model_name: "Gemini 1.5 Flash", provider: Google, model_family: "Gemini 1.5", api_model_id: gemini-1.5-flash,
+     spec_page: null, open_weight: false, recommendation_candidate: false, announcement_urls: []}
+  - {model_id: gemini-2.0-flash, model_name: "Gemini 2.0 Flash", provider: Google, model_family: "Gemini 2.0", api_model_id: gemini-2.0-flash,
+     spec_page: google_model_gemini-2.0-flash, open_weight: false,
+     announcement_urls: [https://blog.google/innovation-and-ai/models-and-research/google-deepmind/google-gemini-ai-update-december-2024/,
+                         https://developers.googleblog.com/start-building-with-the-gemini-2-0-flash-family/]}
+  - {model_id: gemini-2.5-pro, model_name: "Gemini 2.5 Pro", provider: Google, model_family: "Gemini 2.5", api_model_id: gemini-2.5-pro,
+     spec_page: google_model_gemini-2.5-pro, open_weight: false,
+     announcement_urls: [https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/,
+                         https://developers.googleblog.com/gemini-2-5-pro-io-improved-coding-performance/],
+     manual: [{page: google_models_md, quote: "`gemini-2.5-pro` is [deprecated](/docs/deprecations#gemini-2.5-pro-models)", fields: {availability: deprecated}}]}
+  - {model_id: gemini-2.5-flash, model_name: "Gemini 2.5 Flash", provider: Google, model_family: "Gemini 2.5", api_model_id: gemini-2.5-flash,
+     spec_page: google_model_gemini-2.5-flash, open_weight: false,
+     announcement_urls: [https://developers.googleblog.com/start-building-with-gemini-25-flash/],
+     manual: [{page: google_models_md, quote: "`gemini-2.5-flash` is [deprecated](/docs/deprecations#gemini-2.5-flash-models)", fields: {availability: deprecated}}]}
+  - {model_id: gemini-3-flash, model_name: "Gemini 3 Flash", provider: Google, model_family: "Gemini 3", api_model_id: gemini-3-flash-preview,
+     spec_page: google_model_gemini-3-flash-preview, open_weight: false,
+     announcement_urls: [https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-3-flash/]}
+  - {model_id: gemini-3.1-pro, model_name: "Gemini 3.1 Pro", provider: Google, model_family: "Gemini 3", api_model_id: gemini-3.1-pro-preview,
+     spec_page: google_model_gemini-3.1-pro-preview, open_weight: false,
+     announcement_urls: [https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-1-pro/]}
+  - {model_id: gemini-3.8-flash, model_name: "Gemini 3.8 Flash", provider: Google, model_family: "Gemini 3", api_model_id: gemini-3.8-flash,
+     spec_page: google_model_gemini-3.8-flash, open_weight: false,
+     announcement_urls: [https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-flash-developers/]}
+  - {model_id: gemini-4-carbon, model_name: "Gemini 4 Carbon", provider: Google, model_family: "Gemini 4", api_model_id: gemini-4-carbon,
+     spec_page: google_model_gemini-4-carbon, open_weight: false,
+     announcement_urls: [https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-carbon/]}
+  - {model_id: gemini-4-neon, model_name: "Gemini 4 Neon", provider: Google, model_family: "Gemini 4", api_model_id: gemini-4-neon,
+     spec_page: google_model_gemini-4-neon, open_weight: false,
+     announcement_urls: [https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/]}
+  - {model_id: gemma-3-27b, model_name: "Gemma 3 27B", provider: Google, model_family: "Gemma", api_model_id: null,
+     aliases: ["Gemma-3-27B", "Gemma 3 27B IT", "gemma-3-27b-it", "Gemma 3"], spec_page: null,
+     notes: "Represents the Gemma 3 family (27B is the largest size); claims that say only 'Gemma 3' are family-level.", open_weight: true, local_deployment: true,
+     announcement_urls: [https://blog.google/innovation-and-ai/technology/developers-tools/gemma-3/],
+     manual: [{page: deepmind_gemma_3, quote: "Gemma 3's 128K-token context window", fields: {context_window: 128000}},
+              {page: deepmind_gemma_3, quote: "Download Gemma 3 Hugging Face Ollama Kaggle", fields: {availability: available}},
+              {page: deepmind_gemma_3, quote: "This lets you run powerful models like Gemma 3 27B locally on consumer-grade GPUs like an NVIDIA RTX 3090", fields: {local_deployment: true}}]}
+  - {model_id: gemma-4-31b, model_name: "Gemma 4 31B", provider: Google, model_family: "Gemma", api_model_id: null,
+     aliases: ["Gemma 4 31B IT", "gemma-4-31b-it", "Gemma 4"], spec_page: null,
+     notes: "Represents the Gemma 4 family (31B is the largest size); claims that say only 'Gemma 4' are family-level.", open_weight: true, local_deployment: true,
+     announcement_urls: [https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/],
+     manual: [{page: deepmind_gemma_4, quote: "Build autonomous agents that plan, navigate apps, and complete tasks on your behalf, with native support for function calling", fields: {tool_calling: true}},
+              {page: deepmind_gemma_4, quote: "Download Model weights", fields: {availability: available}},
+              {page: deepmind_gemma_4, quote: "Run models on your own hardware for efficient development and deployment", fields: {local_deployment: true}}]}

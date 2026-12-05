@@ -1,0 +1,43 @@
+{
+  "source": "expert",
+  "timestamp": "20261203T232414Z",
+  "documents": 79,
+  "added": 73,
+  "log": [
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4o\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "semantic_scholar",
+      "query": "\"GPT-4o\" evaluation",
+      "status": "unavailable: https://api.semanticscholar.org/graph/v1/paper/search: failed after 3 attempts (status 429)"
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"GPT-4o mini\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "semantic_scholar",
+      "query": "\"GPT-4o mini\" evaluation",
+      "status": "ok",
+      "n": 19
+    },
+    {
+      "collector": "arxiv",
+      "query": "\"o1\" evaluation",
+      "status": "ok",
+      "n": 20
+    },
+    {
+      "collector": "semantic_scholar",
+      "query": "\"o1\" evaluation",
+      "status": "unavailable: https://api.semanticscholar.org/graph/v1/paper/search: failed after 3 attempts (status 429)"
+    }
+  ],
+  "raw_file": "/Users/shantanu/ModelLens-AI/data/raw/expert/expert_20261203T232414Z.jsonl"
+}

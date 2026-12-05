@@ -1,0 +1,152 @@
+# ModelLens AI — main configuration. Values can be overridden by environment variables
+# (see src/modellens/config.py) or by a user config passed with --config.
+app:
+  name: "ModelLens AI"          # provisional, configurable
+  version: "0.1.0"
+
+# "demo"     -> data/demo/      (SYNTHETIC fixture; never research evidence)
+# "research" -> data/processed/ (real collected data)
+# DEMO_MODE=true/false in the environment overrides this.
+data_mode: demo
+
+seed: 13
+research_cutoff_date: "2026-11-30"   # evidence published after this date is excluded from research datasets
+
+paths:
+  data: data
+  demo: data/demo
+  raw: data/raw
+  processed: data/processed
+  annotated: data/annotated
+  evaluation: data/evaluation
+  manifests: data/manifests
+  artifacts: artifacts
+  results: results
+  prompts: prompts
+
+logging:
+  level: INFO
+
+device: auto              # auto | cpu | cuda | mps
+
+cache:
+  enabled: true
+  sqlite_path: artifacts/cache/llm_cache.sqlite
+
+preprocessing:
+  require_model_mention_expert: true   # drop expert chunks that name no catalog model (off-topic search hits)
+  chunk_max_words: 120
+  chunk_overlap_words: 20
+  min_public_words: 8
+  near_duplicate_jaccard: 0.85
+  shingle_size: 5
+
+retrieval:
+  top_k: 10
+  bm25:
+    k1: 1.5
+    b: 0.75
+  dense:
+    model: sentence-transformers/all-MiniLM-L6-v2
+    batch_size: 64
+    normalize: true
+  hybrid:
+    rrf_k: 60
+    candidate_depth: 50
+  reranker:
+    enabled: false
+    model: cross-encoder/ms-marco-MiniLM-L-6-v2
+  # retrieve expert and public separately so one source category cannot dominate
+  per_source_type_k: 5
+
+alignment:
+  methods: [embedding, nli]            # add llm_judge when an LLM is configured
+  embedding:
+    model: sentence-transformers/all-MiniLM-L6-v2
+  nli:
+    # Pretrained DeBERTa-v3 NLI checkpoints (label mapping is read from the checkpoint config).
+    model: MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli
+    fallback_model: cross-encoder/nli-deberta-v3-xsmall
+    batch_size: 16
+    max_length: 512
+  llm_judge:
+    prompt: alignment_judge.txt
+    prompt_version: v1
+    max_retries: 2
+    repeats: 1                           # set to 3 for nondeterministic judges
+  finetune:
+    enabled: false                       # disabled until legitimate training data exists
+    base_model: microsoft/deberta-v3-base
+    epochs: 4
+    lr: 2.0e-5
+    batch_size: 8
+    patience: 2
+    regression_loss_weight: 0.5
+
+# Role-specific LLM configuration. provider: rule_based | hf_local | openai_compatible | anthropic
+llm:
+  requirement_extraction:
+    provider: rule_based
+    model: meta-llama/Llama-3.1-8B-Instruct
+    prompt: requirement_extraction.txt
+  claim_extraction:
+    provider: rule_based
+    model: meta-llama/Llama-3.1-8B-Instruct
+    prompt: claim_extraction.txt
+  alignment_judge:
+    provider: rule_based                 # rule_based = judge disabled
+    model: meta-llama/Llama-3.1-8B-Instruct
+  synthesis:
+    provider: template                   # template | hf_local | openai_compatible | anthropic | gemini
+    model: meta-llama/Llama-3.1-8B-Instruct
+    prompt: recommendation.txt
+  evidence_summary:                      # separate "Expert opinions" / "Public perceptions" summaries
+    provider: template                   # template = deterministic extractive summary
+    model: meta-llama/Llama-3.1-8B-Instruct
+    prompt: evidence_summary.txt
+  direct_baseline:
+    provider: rule_based                 # Baseline A requires a real LLM; rule_based => skipped
+    model: meta-llama/Llama-3.1-8B-Instruct
+  generation:
+    max_new_tokens: 800
+    temperature: 0.0
+    load_in_4bit: false
+
+api_limits:
+  allow_paid_api: false                  # ALLOW_PAID_API=true overrides
+  max_budget_usd: 0.0                    # MAX_API_BUDGET_USD overrides
+  max_concurrency: 2                     # in-flight requests per backend (process-wide)
+  max_retries: 3                         # only 408/409/429/5xx/network errors are retried
+  timeout_s: 60
+  requests_per_minute:                   # client-side throttle per backend (0/null = unlimited)
+    openai_compatible: 30
+    anthropic: 30
+    gemini: 10
+    hf_local: 0
+  # Spend is appended to artifacts/cache/<mode>/api_spend_ledger.jsonl and the CUMULATIVE total
+  # (across runs) is capped by max_budget_usd.
+
+# Three-way evidence aggregation (Module K). Weights are transparent design choices, not validated.
+aggregation:
+  method: nli                 # which alignment predictions feed aggregation / ranking (nli | llm_judge | embedding)
+  fallback_methods: [embedding]
+  use_source_quality: true    # ablation switch (no_source_quality)
+  topic_gate: true            # off-topic support/contradiction -> insufficient (aggregation only; raw predictions kept)
+  related_model_weight: 0.3   # evidence about a sibling/predecessor model (version mismatch)
+  version_mismatch_weight: 0.3
+  qualification_mismatch_weight: 0.6
+  rank_discount: true         # weight 1/sqrt(retrieval rank)
+  min_effective_weight: 0.05  # below this the view is "missing", never "contradiction"
+  # capability categories relevant to each task type (task-aware evidence)
+  task_categories:
+    coding: [coding, tool_calling, instruction_following]
+    debugging: [coding, general_reasoning]
+    research: [research, long_context, general_reasoning]
+    document_analysis: [long_context, research, multimodal]
+    math_reasoning: [math_reasoning, general_reasoning]
+    rag: [long_context, research, instruction_following]
+    tool_calling: [tool_calling, agentic, reliability]
+    agent_development: [agentic, tool_calling, reliability, general_reasoning]
+    customer_support: [reliability, instruction_following, cost_efficiency, latency]
+    information_extraction: [instruction_following, reliability, long_context]
+    general: [general_reasoning, instruction_following, reliability]

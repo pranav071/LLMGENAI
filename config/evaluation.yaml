@@ -1,0 +1,30 @@
+splits:
+  # Split annotated pairs BY CLAIM (group split) so no claim appears in both dev and test.
+  group_key: claim_id
+  dev_fraction: 0.4
+  test_fraction: 0.6
+  near_duplicate_claim_jaccard: 0.6     # near-duplicate claims are merged into one group
+  evidence_policy: drop_from_dev        # drop_from_dev | merge_groups (see preprocessing/splitting.py)
+  model_heldout: []                     # optional list of model_ids reserved as an extra held-out set
+
+retrieval:
+  ks: [1, 3, 5, 10]
+  pool_depth: 10                        # top-N from each method enters the judged pool
+  relevance_threshold: 1                # relevance >= 1 counts as relevant (graded: 0/1/2)
+  unjudged_policy: exclude              # exclude | nonrelevant  (documented in evaluation_protocol.md)
+
+alignment:
+  labels: [support, contradiction, insufficient]
+  bootstrap_samples: 1000
+  ci: 0.95
+
+recommendation:
+  bootstrap_samples: 1000
+  systems: [capability_only, full]      # direct_llm is added automatically when an LLM is configured
+  ablations: [expert_only, public_only, no_alignment, no_hybrid, no_source_quality]
+
+annotation:
+  target_pairs: 200
+  annotators: [A1, A2, A3, A4]
+  annotators_per_item: 2
+  stratify_by: [provider, category, source_type]

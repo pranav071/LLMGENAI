@@ -1,0 +1,50 @@
+{
+  "n_annotations": 436,
+  "n_items": 218,
+  "n_double_annotated": 218,
+  "annotators": [
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+  ],
+  "pairwise_cohen_kappa": {
+    "A1-A2": {
+      "kappa": 1.0,
+      "n": 37
+    },
+    "A1-A3": {
+      "kappa": 1.0,
+      "n": 37
+    },
+    "A1-A4": {
+      "kappa": 0.8885,
+      "n": 36
+    },
+    "A2-A3": {
+      "kappa": 0.8195,
+      "n": 36
+    },
+    "A2-A4": {
+      "kappa": 0.8318,
+      "n": 36
+    },
+    "A3-A4": {
+      "kappa": 0.8222,
+      "n": 36
+    }
+  },
+  "provenance": [
+    "synthetic_fixture"
+  ],
+  "krippendorff_alpha_label_nominal": 0.8913004676400242,
+  "krippendorff_alpha_relevance_ordinal": 0.7323754216937515,
+  "krippendorff_alpha_graded_interval": 0.890863416449572,
+  "graded": {
+    "n": 35,
+    "mae": 0.2857,
+    "spearman": 0.9343,
+    "pearson": 0.8916
+  },
+  "raw_label_agreement": 0.9679
+}
