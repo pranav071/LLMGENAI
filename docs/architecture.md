@@ -29,6 +29,16 @@ flowchart LR
   CIT --> UI[FastAPI · Streamlit]
 ```
 
+## Live Evidence Advisor
+
+A third, online layer (`src/modellens/live/`) feeds the Pipeline B ranker:
+- Gemini requirement extraction,
+- live Artificial Analysis and Hugging Face evidence,
+- a grounding-checked Gemini explanation.
+
+It plugs into `Recommender.recommend(..., live=...)`. With `live=None` the research pipeline is unchanged.
+See [live_integration.md](live_integration.md).
+
 ## Package layout
 
 | Module | Responsibility | Owner (see team_workflow.md) |

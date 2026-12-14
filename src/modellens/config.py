@@ -27,7 +27,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 if load_dotenv is not None:
     load_dotenv(PROJECT_ROOT / ".env", override=False)
 CONFIG_DIR = PROJECT_ROOT / "config"
-CONFIG_FILES = ("default", "models", "sources", "ranking", "evaluation")
+CONFIG_FILES = ("default", "models", "sources", "ranking", "evaluation", "live")
 SECRET_ENV_VARS = (
     "OPENAI_API_KEY",
     "ANTHROPIC_API_KEY",
@@ -38,6 +38,7 @@ SECRET_ENV_VARS = (
     "GITHUB_TOKEN",
     "REDDIT_CLIENT_ID",
     "REDDIT_CLIENT_SECRET",
+    "ARTIFICIAL_ANALYSIS_API_KEY",
 )
 
 

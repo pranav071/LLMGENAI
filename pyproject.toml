@@ -28,6 +28,8 @@ dependencies = [
     "plotly>=5.9",
     "matplotlib>=3.7",
     "krippendorff>=0.6",
+    "google-genai>=1.0",
+    "huggingface_hub>=0.24",
 ]
 
 [project.optional-dependencies]

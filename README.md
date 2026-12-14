@@ -60,20 +60,55 @@ flowchart LR
 
 Details: [docs/architecture.md](docs/architecture.md).
 
-## Installation
+## Live Evidence Advisor (Gemini · Artificial Analysis · Hugging Face)
+
+The app's default page turns a plain-language request into a ranked, cited recommendation. It goes through five
+stages:
+
+1. **Google Gemini** extracts structured requirements.
+2. Candidates come from the curated research catalog (plus research evidence when present), live
+   **Artificial Analysis** benchmarks / speed / prices, and read-only **Hugging Face** model metadata.
+3. The project's **existing transparent ranking** scores them.
+4. Gemini explains the top three. Every number in that explanation must appear in the evidence, otherwise a
+   deterministic explanation is shown instead.
+5. Results include citation links, freshness badges, the scoring weights and the trade-offs.
+
+Full design: **[docs/live_integration.md](docs/live_integration.md)**.
+
+```bash
+cd ~/ModelLens-AI
+source .venv/bin/activate
+pip install -r requirements.txt          # adds google-genai + huggingface_hub to an existing venv
+# put GEMINI_API_KEY, ARTIFICIAL_ANALYSIS_API_KEY, HF_TOKEN in .env (see .env.example) — all optional
+streamlit run app/streamlit_app.py
+```
+
+### Deploying to Streamlit Community Cloud
+
+1. Push the repository to GitHub (`.env` and `.streamlit/secrets.toml` are git-ignored, so never force-add them).
+2. On <https://share.streamlit.io> choose **Create app**, then select the repo and branch and set the main file path
+   to `app/streamlit_app.py`.
+3. Under **Advanced settings**, choose Python **3.11**. Then open **Secrets** and paste the three keys in TOML form
+   (template: `.streamlit/secrets.toml.example`).
+4. Deploy. Cloud installs the lightweight root `requirements.txt`, which has no torch. Retrieval falls back to BM25,
+   and the advisor works from the committed catalog plus live evidence. Research evidence (`data/processed/*`
+   except the catalog) is not in git, so the expert/public evidence factors show as *missing*, scored with the
+   neutral prior and flagged.
+
 
 Python 3.11 is recommended (3.10+ is supported). Everything runs on CPU; Apple MPS and CUDA are used automatically when present.
 
 ```bash
 git clone <repo> modellens-ai && cd modellens-ai
 python3.11 -m venv .venv && source .venv/bin/activate
-pip install -e ".[ml,api,dev]"          # or: bash scripts/setup.sh
+pip install -e ".[ml,api,dev]"          # or: bash scripts/setup.sh  |  or: pip install -r requirements-ml.txt
 cp .env.example .env                     # all keys optional
 python -m modellens.cli validate-config
 ```
 
 The extras are `ml` (torch, transformers, sentence-transformers, faiss-cpu), `api` (OpenAI/Anthropic SDKs, needed only
-when you configure them) and `dev` (pytest, ruff, nbclient). For a CUDA setup, use `requirements-gpu.txt`. The first
+when you configure them) and `dev` (pytest, ruff, nbclient). `requirements.txt` is the lightweight app/Cloud set
+(no torch); `requirements-ml.txt` adds the neural stack. For a CUDA setup, use `requirements-gpu.txt`. The first
 neural run downloads `all-MiniLM-L6-v2` (~90 MB) and `DeBERTa-v3-base-mnli-fever-anli` (~740 MB).
 
 ### Environment (`.env`)
@@ -84,6 +119,7 @@ neural run downloads `all-MiniLM-L6-v2` (~90 MB) and `DeBERTa-v3-base-mnli-fever
 | `LLM_PROVIDER`, `LLM_MODEL` | set all LLM roles at once: `rule_based`, `hf_local`, `openai_compatible`, `anthropic`, `gemini` |
 | `ALLOW_PAID_API`, `MAX_API_BUDGET_USD` | paid APIs are refused unless `ALLOW_PAID_API=true` **and** a price is known. The budget is **cumulative across runs** (persistent spend ledger). |
 | `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `HF_TOKEN` | optional; `HF_TOKEN` only for gated checkpoints (e.g. Llama 3.1). Step-by-step instructions are in **[API_SETUP.md](API_SETUP.md)**. |
+| `GEMINI_API_KEY`, `ARTIFICIAL_ANALYSIS_API_KEY`, `HF_TOKEN` | Live Evidence Advisor (each optional; fallbacks described in [docs/live_integration.md](docs/live_integration.md)). Also read from Streamlit secrets. `GEMINI_MODEL` overrides the default `gemini-3.5-flash-lite`. |
 | `SEMANTIC_SCHOLAR_API_KEY`, `GITHUB_TOKEN`, `REDDIT_CLIENT_ID/SECRET` | optional; higher rate limits / Reddit access |
 | `HF_HUB_DISABLE_IMPLICIT_TOKEN=1` | set this if a stale cached HF token makes public downloads fail with 401 |
 | `DEVICE` | `auto` (cuda → mps → cpu), or force one |
@@ -180,7 +216,7 @@ lazily, and the research modules can be imported without the server.
 
 ## Frontend
 
-The Streamlit app has eight pages: Overview, AI Model Advisor, Model Comparison, Evidence Explorer, Three-Way Alignment,
+The Streamlit app has nine pages: **Live Evidence Advisor** (default; see above), Overview, AI Model Advisor, Model Comparison, Evidence Explorer, Three-Way Alignment,
 Research Experiments, Human Annotation and Dataset Explorer. Demo mode shows a persistent "synthetic" banner. The
 experiments page shows only saved runs and displays **Not evaluated** otherwise. The annotation form never shows
 predictions. (Screenshots have not been captured yet.)

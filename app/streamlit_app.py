@@ -9,7 +9,8 @@ st.set_page_config(page_title=cfg()["app"]["name"], page_icon="🔎", layout="wi
 
 pages = {
     "Recommend": [
-        st.Page("pages/overview.py", title="Overview", icon=":material/home:", default=True),
+        st.Page("pages/live_advisor.py", title="Live Evidence Advisor", icon=":material/travel_explore:", default=True),
+        st.Page("pages/overview.py", title="Overview", icon=":material/home:"),
         st.Page("pages/advisor.py", title="AI Model Advisor", icon=":material/assistant:"),
         st.Page("pages/comparison.py", title="Model Comparison", icon=":material/compare:"),
     ],

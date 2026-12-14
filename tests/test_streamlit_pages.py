@@ -89,6 +89,36 @@ def test_sidebar_research_mode_shows_real_counts_despite_demo_env():
     assert "research" in page and json  # caption names the loaded mode
 
 
+@pytest.mark.skipif(not (ROOT / "data" / "processed" / "catalog.jsonl").exists(), reason="research catalog missing")
+def test_live_advisor_page_offline_without_keys():
+    """Live page with every credential blanked: no network, rule-based extraction, template explanation,
+    and the page must never render a credential."""
+    from streamlit.testing.v1 import AppTest
+
+    script = f"""
+import sys, os
+for k in ("GEMINI_API_KEY", "GOOGLE_API_KEY", "ARTIFICIAL_ANALYSIS_API_KEY", "HF_TOKEN"):
+    os.environ[k] = ""   # blank wins over .env (load_dotenv does not override)
+sys.path.insert(0, {str(ROOT / 'src')!r})
+import modellens.live.credentials as _cr
+_cr._streamlit_secret = lambda name: None   # ignore any global ~/.streamlit/secrets.toml
+sys.path.insert(0, {str(ROOT / 'app')!r}); os.chdir({str(ROOT / 'app')!r})
+exec(open({str(ROOT / 'app' / 'pages' / 'live_advisor.py')!r}).read())
+"""
+    at = AppTest.from_string(script, default_timeout=300)
+    at.run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("not configured" in m.value for m in at.markdown)
+    [b for b in at.button if b.label == "Recommend"][0].click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert any("Top" in s.value for s in at.subheader)
+    rendered = " ".join(str(getattr(el, "value", "")) for el in [*at.markdown, *at.caption, *at.info, *at.warning])
+    labels = " ".join(str(getattr(el, "label", "")) for el in [*at.toggle, *at.button, *at.expander])
+    page = (rendered + labels).lower()  # candidate model names (e.g. "Gemini 3 Flash") are catalog data, allowed
+    for phrase in ("google gemini", "use gemini", "to gemini", "gemini (", "gemini then", "with gemini", "gemini extracts"):
+        assert phrase not in page, phrase
+
+
 @pytest.mark.skipif(not (ROOT / "data" / "demo" / "catalog.jsonl").exists(), reason="demo fixture not built")
 def test_sidebar_demo_mode_still_shows_fixture():
     at = _app("overview", "demo")

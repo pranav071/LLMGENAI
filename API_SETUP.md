@@ -80,6 +80,36 @@ The code treats Gemini as paid even on the free tier. Google's pricing page says
 "Content used to improve our products". Do not send confidential data, annotation data or any test split
 through a free-tier key. A billing-enabled (paid-tier) key avoids that.
 
+### Gemini in the Live Evidence Advisor
+
+The Live Advisor uses the official `google-genai` SDK with `GEMINI_API_KEY` (or Streamlit secret). It does **not**
+need `LLM_PROVIDER`/`ALLOW_PAID_API`, because these calls are bounded separately:
+- a per-session call cap,
+- `max_output_tokens` caps,
+- a 7-day response cache.
+
+The default model is `gemini-3.5-flash-lite` (`GEMINI_MODEL` overrides it). The prompt you type is sent to Google,
+so the same free-tier caveat applies: do not paste confidential material when using a free-tier key.
+
+## 3b. Artificial Analysis (Live Advisor benchmarks, speed, prices)
+
+1. Create a key at <https://artificialanalysis.ai/data-api> (the free tier is sufficient).
+2. In `.env`: `ARTIFICIAL_ANALYSIS_API_KEY=...`
+
+The client calls the documented V2 endpoint `GET https://artificialanalysis.ai/api/v2/language/models/free` with
+header `x-api-key`. The legacy `/api/v2/data/llms/models` was retired on 2026-11-04 and returns **410**.
+- The free tier allows **100 requests per 24 h**. One refresh is about 4 paginated requests and is cached for 12 h.
+- Attribution to Artificial Analysis is required and is shown in the app.
+
+## 3c. Hugging Face Hub (Live Advisor open-weight metadata)
+
+1. At <https://huggingface.co/settings/tokens>, create a **fine-grained, read-only** token.
+2. In `.env`: `HF_TOKEN=...`
+
+The integration only calls `model_info`, downloads `config.json` and loads the model card. It never creates,
+uploads to or modifies a repository, and a test enforces this. For gated repositories such as `google/gemma-3-27b-it`,
+files need a licence acceptance, so the app shows the metadata with a note.
+
 ## 4. Local Hugging Face inference (Llama 3.1 8B Instruct)
 
 1. Create a Hugging Face account. Request access at

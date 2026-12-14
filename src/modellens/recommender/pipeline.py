@@ -92,7 +92,8 @@ class Recommender:
         depth = self.cfg["retrieval"].get("online_depth", 20)
         allowed = self.matcher.related(model_id)
         retrieved: set[str] = set()
-        for stype in ("expert", "public"):
+        has_claims = any(c.model_id == model_id and c.category in categories for c in self.store.claims)
+        for stype in (("expert", "public") if has_claims and self.store.evidence else ()):
             for r in self.retriever.search(self._task_query(req, m.model_name), k=depth, source_type=stype,
                                            model_ids=allowed):
                 retrieved.add(r.evidence_id)
@@ -175,9 +176,14 @@ class Recommender:
     # ------------------------------------------------------------------ main entry
     def recommend(self, query: str, overrides: dict | None = None, user_weights: dict[str, float] | None = None,
                   top_k: int | None = None, requirements: UserRequirements | None = None,
-                  synthesize: bool = True) -> Recommendation:
+                  synthesize: bool = True, live=None) -> Recommendation:
+        """``live`` (a ``modellens.live.scoring.LiveScoring``) is used only by the Live Advisor: it fills catalog
+        gaps from Artificial Analysis / Hugging Face and adds the ``benchmark_evidence`` factor. With
+        ``live=None`` (every research experiment) behaviour is unchanged."""
         t0 = time.perf_counter()
-        rcfg = self.cfg["ranking"]
+        rcfg = self.cfg["ranking"] if live is None else live.ranking_cfg(self.cfg["ranking"])
+        models = self.store.models if live is None else live.models
+        model_index = {m.model_id: m for m in models}
         top_k = top_k or rcfg["top_k"]
         req = requirements or extract_requirements(query, self.cfg, overrides)
         disabled = set()
@@ -192,7 +198,7 @@ class Recommender:
         prior = rcfg["missing_evidence"]["prior"]
 
         cands: list[CandidateScore] = []
-        for m in self.store.models:
+        for m in models:
             checks, cost, deployment = check_model(m, req, rcfg)
             status = eligibility(checks)
             cands.append(CandidateScore(model_id=m.model_id, model_name=m.model_name, provider=m.provider,
@@ -202,7 +208,7 @@ class Recommender:
         afford = affordability_scores({c.model_id: (0.0 if c.deployment == "local" else c.cost.monthly_cost_usd)
                                        for c in scored})
         for c in scored:
-            m = self.store.model_index[c.model_id]
+            m = model_index[c.model_id]
             claims, pairs, preds, agg = self._evidence_for_model(req, m.model_id, categories)
             ce = model_task_alignment(agg, m.model_id, categories, "claim_expert")
             cp = model_task_alignment(agg, m.model_id, categories, "claim_public")
@@ -218,10 +224,14 @@ class Recommender:
                 factor("affordability", weights.get("affordability", 0), afford.get(c.model_id), prior,
                        f"est. monthly cost {c.cost.monthly_cost_usd if c.cost else None} (log-relative to other candidates)"
                        if c.deployment != "local" else "local deployment: no API spend (hardware not costed)"),
-                factor("latency", weights.get("latency", 0), latency_score(m, rcfg), prior, f"latency tier: {m.latency_tier}"),
+                factor("latency", weights.get("latency", 0), latency_score(m, rcfg), prior,
+                       (live.latency_explanation.get(m.model_id) if live else None) or f"latency tier: {m.latency_tier}"),
                 factor("privacy", weights.get("privacy", 0), privacy_score(m, req, c.deployment), prior,
                        f"deployment={c.deployment}"),
             ]
+            if live is not None:
+                factors.append(factor(live.factor_name, weights.get(live.factor_name, 0), live.benchmark.get(m.model_id),
+                                      prior, live.benchmark_explanation.get(m.model_id, "")))
             c.factors = factors
             c.total_score = round(sum(f.contribution for f in factors), 4)
             c.missing_evidence_factors = [f.factor for f in factors if f.missing and f.weight > 0]

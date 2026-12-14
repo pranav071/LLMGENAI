@@ -1,0 +1,59 @@
+# Live evidence integrations used by the Live Advisor (app/pages/live_advisor.py).
+# Exactly three external services: Google Gemini, Artificial Analysis, Hugging Face Hub (read-only).
+# Credentials are NEVER stored here: GEMINI_API_KEY, ARTIFICIAL_ANALYSIS_API_KEY, HF_TOKEN come from the
+# environment (.env) or Streamlit secrets. The research pipeline does not read this file's scoring
+# section, so offline experiments are unchanged.
+
+gemini:
+  model: gemini-3.5-flash-lite   # GEMINI_MODEL overrides. Verified live: fast structured output, low cost.
+  timeout_s: 45                  # hard client timeout (some "thinking" models can take minutes)
+  temperature: 0.0
+  max_output_tokens:
+    requirements: 1200
+    explanation: 2500
+  max_calls_per_session: 30      # per Streamlit session; cached answers do not count
+  cache_ttl_hours: 168           # identical prompts are answered from the on-disk cache
+
+artificial_analysis:
+  base_url: https://artificialanalysis.ai
+  # Documented V2 Data API (legacy /api/v2/data/* was retired 2026-11-04 and returns 410).
+  # Free tier: /api/v2/language/models/free  |  Pro tier: /api/v2/language/models
+  endpoint: /api/v2/language/models/free
+  model_page_url: https://artificialanalysis.ai/models/{slug}
+  attribution_url: https://artificialanalysis.ai/
+  timeout_s: 30
+  max_pages: 10                  # safety stop for pagination (~200 models per page)
+  cache_ttl_hours: 12            # the free tier allows 100 requests / 24 h; one refresh = ~4 requests
+  # Catalog model_id -> AA slug where the normalised id does not equal the slug. Only EXACT matches are
+  # used otherwise (no fuzzy/prefix matching: "claude-sonnet-4" must not match "claude-sonnet-4-6").
+  slug_overrides:
+    gemini-3.1-pro: gemini-3-1-pro-preview
+    claude-3-5-sonnet: claude-35-sonnet
+
+huggingface:
+  hub_url: https://huggingface.co
+  cache_ttl_hours: 24
+  # Catalog model_id -> Hugging Face repository (open-weight models only). Read-only metadata lookups.
+  repos:
+    gpt-oss-20b: openai/gpt-oss-20b
+    gpt-oss-120b: openai/gpt-oss-120b
+    gemma-3-27b: google/gemma-3-27b-it
+    gemma-4-31b: google/gemma-4-31b-it
+
+# How live evidence enters the EXISTING transparent ranking (src/modellens/recommender/ranking.py).
+scoring:
+  # Additional factor: Artificial Analysis Intelligence Index / max index in the AA dataset (0..1).
+  # Missing -> neutral prior + flagged (same policy as every other factor). Boosted by accuracy priority.
+  benchmark_weight: 0.20
+  benchmark_metric: artificial_analysis_intelligence_index
+  # Fill catalog gaps ONLY when the curated catalog has no value (catalog values always win).
+  fill_missing_prices: true          # AA list price -> cost estimate / budget check
+  fill_missing_latency_tier: true    # AA mean output speed -> latency tier
+  fill_missing_context_window: true  # HF config.json max_position_embeddings
+  latency_tiers:                     # output tokens / second thresholds (design choice)
+    fast_min_tps: 150
+    medium_min_tps: 60
+
+freshness:                           # evidence age indicators in the UI
+  fresh_hours: 24
+  aging_hours: 168

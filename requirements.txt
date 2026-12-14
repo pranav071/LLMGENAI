@@ -1,5 +1,9 @@
-# Core + CPU ML stack (works on macOS/arm64, Linux CPU, Colab, Kaggle).
-# Install with:  pip install -r requirements.txt && pip install -e .
+# Core + Streamlit app + live integrations. This is the file Streamlit Community Cloud installs, so it
+# deliberately excludes the heavy neural stack (torch etc.). The online advisor does not need it: alignment
+# predictions are precomputed offline and retrieval falls back to BM25 when sentence-transformers is absent.
+#
+#   Full local research setup (neural retrieval / NLI / notebooks):  pip install -r requirements-ml.txt
+#   or equivalently:                                                 pip install -e ".[ml,api,dev]"
 numpy>=1.24
 pandas>=2.0
 pyarrow>=14
@@ -17,17 +21,6 @@ streamlit>=1.48
 plotly>=5.9
 matplotlib>=3.7
 krippendorff>=0.6
-torch>=2.1
-transformers>=4.40
-sentence-transformers>=2.6
-faiss-cpu>=1.7.4
-accelerate>=0.27
-datasets>=2.18
-sentencepiece
-protobuf
-# dev
-pytest>=7.4
-ruff>=0.4
-nbformat>=5.9
-nbclient>=0.8
-ipykernel
+# live evidence integrations (the only three external APIs used by the Live Advisor)
+google-genai>=1.0          # official Google Gemini SDK
+huggingface_hub>=0.24      # read-only Hub metadata (model_info, config.json, model cards)

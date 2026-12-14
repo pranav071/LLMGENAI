@@ -1,0 +1,18 @@
+# Full local research stack: core/app (requirements.txt) + neural retrieval, NLI alignment and dev tools.
+# Works on macOS/arm64, Linux CPU, Colab and Kaggle. Install with:
+#   pip install -r requirements-ml.txt && pip install -e .
+-r requirements.txt
+torch>=2.1
+transformers>=4.40
+sentence-transformers>=2.6
+faiss-cpu>=1.7.4
+accelerate>=0.27
+datasets>=2.18
+sentencepiece
+protobuf
+# dev
+pytest>=7.4
+ruff>=0.4
+nbformat>=5.9
+nbclient>=0.8
+ipykernel

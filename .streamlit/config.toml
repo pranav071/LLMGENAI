@@ -1,0 +1,23 @@
+# Streamlit configuration (local runs and Streamlit Community Cloud).
+[theme]
+base = "light"
+primaryColor = "#1F4E8C"          # Columbia-style academic blue
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6F9"
+textColor = "#1B2733"
+font = "sans serif"
+
+[server]
+headless = true
+runOnSave = false
+maxUploadSize = 10
+
+[browser]
+gatherUsageStats = false
+
+[client]
+showErrorDetails = "none"         # never render tracebacks (they could contain request details)
+toolbarMode = "minimal"
+
+[logger]
+level = "warning"
